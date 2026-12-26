@@ -1,0 +1,157 @@
+/* EXTRASPORT · баннер «Осенняя распродажа» (слайдер главной)
+   Все стили изолированы префиксом .es-
+   Размеры в cqw — баннер масштабируется от ширины своего контейнера .es-hero-box.
+   Ниже 640px ширины контейнера включается вертикальная мобильная раскладка. */
+
+@font-face{font-family:"Oswald";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oswald-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.es-hero-box{container-type:inline-size}
+.es-hero{
+  --accent:#FF5724; --on-accent:#0a0a0b; --bg:#0a0a0b; --ink:#f5f5f2;
+  /* свет баннера «Осень» */
+  --g1:#FF5724; --g2:#ff9a3c; --g3:#b3122e; --g4:#3a1cff; --neon:#5ee7ff; --grid:255,87,36;
+  position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
+  aspect-ratio:2436/1080;isolation:isolate;
+  font-family:"Oswald","Arial Narrow",sans-serif;
+  --mx:60%; --my:40%;
+}
+.es-hero *{margin:0}
+.es-layer{position:absolute;inset:0;pointer-events:none}
+
+/* световые пятна */
+.es-glows{mix-blend-mode:screen}
+.es-glow{position:absolute;opacity:.0;will-change:transform}
+.es-glow i{position:absolute;inset:0;display:block;will-change:transform,opacity}
+/* пятно из трёх эллипсов: при деформации меняет форму, а не просто едет кругом */
+.es-glow i::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 42% at 44% 52%,var(--c) 0%,color-mix(in srgb,var(--c) 40%,transparent) 45%,transparent 100%),
+    radial-gradient(ellipse 34% 36% at 62% 44%,color-mix(in srgb,var(--c) 75%,transparent) 0%,transparent 100%),
+    radial-gradient(ellipse 30% 26% at 36% 70%,color-mix(in srgb,var(--c) 55%,transparent) 0%,transparent 100%);
+  animation:es-drift var(--t,14s) ease-in-out infinite alternate}
+.es-glow.g1{--c:var(--g1);width:62cqw;height:62cqw;left:-8cqw;top:-14cqw;--t:13s}
+.es-glow.g2{--c:var(--g2);width:38cqw;height:38cqw;left:22cqw;top:16cqw;--t:17s;animation-delay:-4s}
+.es-glow.g3{--c:var(--g3);width:46cqw;height:46cqw;right:-10cqw;top:-18cqw;--t:19s}
+.es-glow.g4{--c:var(--g4);width:34cqw;height:34cqw;right:8cqw;bottom:-22cqw;--t:15s}
+@keyframes es-drift{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(3cqw,-2cqw) scale(1.08)}
+  100%{transform:translate(-2.5cqw,2cqw) scale(.94)}
+}
+
+/* бегущий пол-сетка (как дорожка) */
+.es-floor{position:absolute;left:-40%;right:-40%;bottom:-4%;height:75%;
+  transform:perspective(40cqw) rotateX(68deg);transform-origin:50% 100%;
+  background-image:
+    linear-gradient(to right, rgba(var(--grid),.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--grid),.55) 1px, transparent 1px);
+  --cell:4cqw;background-size:var(--cell) var(--cell);
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.7) 45%,transparent 90%);
+          mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.7) 45%,transparent 90%);
+  animation:es-run 2.4s linear infinite;opacity:0}
+@keyframes es-run{to{background-position:0 var(--cell)}}
+
+/* точечная сетка, подсвеченная «фонарём» */
+.es-dots{background-image:radial-gradient(circle,rgba(245,245,242,.55) 0 .09cqw,transparent .13cqw);
+  background-size:1.15cqw 1.15cqw;
+  -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.35) 14cqw,transparent 30cqw);
+          mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.35) 14cqw,transparent 30cqw);
+  opacity:0}
+
+/* блик-развёртка */
+.es-sweep{overflow:hidden;mix-blend-mode:screen}
+.es-sweep::before{content:"";position:absolute;top:-30%;bottom:-30%;width:18cqw;left:-30cqw;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--neon) 18%,transparent),transparent);
+  transform:skewX(-18deg);animation:es-sweep 7s cubic-bezier(.6,0,.2,1) 2.4s infinite}
+@keyframes es-sweep{0%{left:-30cqw}35%,100%{left:130cqw}}
+
+/* зерно + виньетка */
+.es-grain{opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.es-vignette{background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+/* большие шевроны (фирменный мотив) */
+.es-chevrons{position:absolute;left:-3cqw;top:12cqw;height:28cqw;width:44cqw;display:flex;gap:1cqw}
+.es-chev{flex:none;width:13cqw;height:100%;
+  clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,55% 50%);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 0%,transparent),color-mix(in srgb,var(--accent) 55%,transparent));}
+.es-chev:nth-child(2){opacity:.75}.es-chev:nth-child(3){opacity:.5}
+
+/* персонаж */
+.es-person{position:absolute;left:13cqw;bottom:0;height:100%;width:auto;display:block;
+  filter:drop-shadow(0 0 2.2cqw color-mix(in srgb,var(--g1) 35%,transparent));will-change:transform}
+.es-rim{position:absolute;left:10cqw;bottom:0;width:40cqw;height:100%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(40% 55% at 50% 60%,color-mix(in srgb,var(--g2) 22%,transparent),transparent 70%)}
+
+/* контент */
+.es-content{position:absolute;inset:0;will-change:transform}
+.es-plate{position:absolute;left:48cqw;top:5cqw;width:45cqw;padding:1.1cqw 2cqw 1.3cqw;
+  background:var(--accent);color:var(--on-accent);border-radius:.5cqw;text-align:center;
+  font-weight:700;font-size:5.1cqw;line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+.es-line{display:block;overflow:hidden;padding:.06em 0}
+.es-line > span{display:block}
+.es-sub{position:absolute;left:48cqw;top:23.6cqw;color:var(--accent);
+  font-weight:600;font-size:2.75cqw;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;
+  text-shadow:0 0 .9cqw rgba(10,10,11,.85),0 0 .25cqw rgba(10,10,11,.9)}
+.es-price{position:absolute;right:6.5cqw;top:21.4cqw;font-weight:700;font-size:8.6cqw;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.es-price .tube{display:block;color:color-mix(in srgb,var(--neon) 10%,transparent);
+  -webkit-text-stroke:.022em color-mix(in srgb,var(--neon) 35%,#fff);
+  filter:drop-shadow(0 0 .04em var(--neon)) drop-shadow(0 0 .14em var(--neon)) drop-shadow(0 0 .38em color-mix(in srgb,var(--neon) 70%,transparent))}
+.es-price .halo{position:absolute;inset:-35% -12%;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--neon) 26%,transparent),transparent);filter:blur(1cqw)}
+.es-cta-row{position:absolute;right:6.5cqw;top:33.2cqw;display:flex;align-items:center;gap:1.6cqw}
+.es-mini{display:flex;gap:.35cqw}
+.es-mini i{display:block;width:1.15cqw;height:1.9cqw;clip-path:polygon(0 0,35% 0,100% 50%,35% 100%,0 100%,65% 50%);
+  background:var(--neon);opacity:.25;filter:drop-shadow(0 0 .4cqw var(--neon));animation:es-mini 1.2s ease-in-out infinite}
+.es-mini i:nth-child(2){animation-delay:.15s}.es-mini i:nth-child(3){animation-delay:.3s}
+@keyframes es-mini{0%,100%{opacity:.2}40%{opacity:1}}
+.es-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+  font:600 1.75cqw/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;padding:1.25cqw 2.6cqw;border:max(2px,.14cqw) solid var(--accent);border-radius:.4cqw;
+  background:rgba(10,10,11,.35);backdrop-filter:blur(6px);pointer-events:auto;transition:color .35s}
+.es-cta::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .6s cubic-bezier(.16,1,.3,1);z-index:-1}
+.es-cta span{position:relative}
+.es-cta:hover,.es-cta:focus-visible{color:var(--on-accent)}
+.es-cta:hover::before,.es-cta:focus-visible::before{transform:scaleX(1)}
+.es-cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- мобильная раскладка ---------- */
+@container (max-width:640px){
+  .es-hero{aspect-ratio:9/15}
+  .es-glow.g1{width:130cqw;height:130cqw;left:-40cqw;top:30cqw}
+  .es-glow.g2{width:80cqw;height:80cqw;left:30cqw;top:70cqw}
+  .es-glow.g3{width:100cqw;height:100cqw;right:-50cqw;top:-40cqw}
+  .es-glow.g4{width:80cqw;height:80cqw;right:-20cqw;bottom:-30cqw}
+  .es-floor{height:40%;--cell:10cqw;transform:perspective(90cqw) rotateX(66deg)}
+  .es-dots{background-size:3.4cqw 3.4cqw;background-image:radial-gradient(circle,rgba(245,245,242,.5) 0 .26cqw,transparent .38cqw);
+    -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.35) 30cqw,transparent 62cqw);
+            mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.35) 30cqw,transparent 62cqw)}
+  .es-sweep::before{width:50cqw}
+  .es-chevrons{left:auto;right:-6cqw;top:92cqw;height:62cqw;width:90cqw;gap:2cqw;justify-content:flex-end}
+  .es-chev{width:28cqw}
+  .es-person{left:-6cqw;height:62%}
+  .es-rim{left:-10cqw;width:90cqw;height:62%}
+  .es-plate{left:6cqw;width:88cqw;top:7cqw;font-size:10.6cqw;padding:2.6cqw 3cqw 3cqw;border-radius:1.2cqw}
+  .es-price{left:0;right:0;text-align:center;top:40cqw;font-size:22cqw}
+  .es-price .halo{inset:-30% 8%}
+  .es-sub{left:auto;right:6cqw;top:74cqw;font-size:7.6cqw;text-align:right}
+  .es-cta-row{right:6cqw;top:auto;bottom:7cqw;gap:3cqw}
+  .es-mini{display:none}
+  .es-cta{font-size:5.2cqw;padding:3.4cqw 5.6cqw;border-radius:1cqw}
+}
+
+/* до старта анимации прячем элементы, чтобы не мигали */
+.es-hero.is-pre .es-person,.es-hero.is-pre .es-chev,.es-hero.is-pre .es-plate,
+.es-hero.is-pre .es-sub,.es-hero.is-pre .es-price,.es-hero.is-pre .es-cta-row{visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  .es-glow i::before,.es-floor,.es-sweep::before,.es-mini i{animation:none!important}
+  .es-hero .es-glow{opacity:.85!important}.es-floor{opacity:.75!important}.es-dots{opacity:.7!important}
+  .es-mini i{opacity:.7}
+}

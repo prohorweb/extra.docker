@@ -219,7 +219,7 @@ function extrasport_register_banner_post_type() {
 		'show_in_nav_menus'   => false,
 		'show_in_rest'        => true,
 		'hierarchical'        => false,
-		'supports'            => array( 'title', 'thumbnail', 'custom-fields' ),
+		'supports'            => array( 'title', 'thumbnail', 'page-attributes', 'custom-fields' ),
 		'menu_icon'           => 'dashicons-format-gallery',
 	);
 	register_post_type( 'banner', $args );

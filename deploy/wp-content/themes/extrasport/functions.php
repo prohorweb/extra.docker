@@ -170,6 +170,8 @@ require_once EXTRASPORT_DIR . '/inc/rest-api.php';
 require_once EXTRASPORT_DIR . '/inc/media-import.php';
 require_once EXTRASPORT_DIR . '/inc/group-program-content.php';
 require_once EXTRASPORT_DIR . '/inc/front-page-helpers.php';
+require_once EXTRASPORT_DIR . '/inc/hero-banners.php';
+require_once EXTRASPORT_DIR . '/inc/admin-banner-meta.php';
 require_once EXTRASPORT_DIR . '/inc/shares.php';
 require_once EXTRASPORT_DIR . '/inc/services.php';
 require_once EXTRASPORT_DIR . '/inc/breadcrumbs.php';

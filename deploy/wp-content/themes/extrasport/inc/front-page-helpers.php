@@ -121,6 +121,10 @@ function extrasport_render_carousel_slides( $banner_posts, $club, $uri ) {
 	extrasport_render_hero_carousel_slide( $club, $uri, true );
 
 	foreach ( $banner_posts as $banner ) {
+		if ( extrasport_render_animated_banner_slide( $banner ) ) {
+			continue;
+		}
+
 		$title    = get_post_meta( $banner->ID, '_banner_title', true ) ?: $banner->post_title;
 		$subtitle = get_post_meta( $banner->ID, '_banner_subtitle', true );
 		$link     = get_post_meta( $banner->ID, '_banner_link', true );
