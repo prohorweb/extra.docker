@@ -15,7 +15,12 @@ import { initAnalytics } from './modules/analytics.js';
 import { initParallax } from './modules/parallax.js';
 import { initJobs } from './modules/jobs.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootTheme() {
+	if ( bootTheme.started ) {
+		return;
+	}
+	bootTheme.started = true;
+
 	initModals();
 	initNav();
 	initChat();
@@ -32,4 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	initTimer();
 	initRules();
 	initParallax();
-});
+}
+
+// The theme script is printed in the footer, so the markup is already on the page.
+// Start immediately: a slow third-party script can delay DOMContentLoaded.
+if ( document.body ) {
+	bootTheme();
+} else {
+	document.addEventListener( 'DOMContentLoaded', bootTheme );
+}

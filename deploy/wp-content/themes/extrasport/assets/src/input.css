@@ -12,6 +12,35 @@
 @layer base {
 	html {
 		height: 100%;
+		overflow-y: scroll;
+		scrollbar-gutter: stable;
+		scrollbar-width: auto;
+		scrollbar-color: var(--color-brand-primary, #ff6600) #080809;
+	}
+
+	html::-webkit-scrollbar {
+		width: 14px;
+		background: #080809;
+	}
+
+	html::-webkit-scrollbar-track {
+		background: #080809;
+	}
+
+	html::-webkit-scrollbar-thumb {
+		background-color: var(--color-brand-primary, #ff6600);
+		border-radius: 8px;
+		border: 3px solid #080809;
+	}
+
+	html::-webkit-scrollbar-button {
+		display: none;
+		width: 0;
+		height: 0;
+	}
+
+	html::-webkit-scrollbar-corner {
+		background: #080809;
 	}
 
 	body {
@@ -102,7 +131,7 @@
 	}
 
 	.site-header--overlay {
-		@apply absolute inset-x-0 top-0;
+		@apply fixed inset-x-0 top-0;
 		z-index: 100;
 	}
 
@@ -1127,7 +1156,7 @@
 	}
 
 	.carousel-slide__media {
-		@apply absolute inset-0 h-full w-full object-cover object-top;
+		@apply absolute inset-0 h-full w-full max-w-full object-cover object-top;
 	}
 
 	.masthead__content {
@@ -1749,7 +1778,7 @@
 	}
 
 	.carousel-slide {
-		@apply absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out pointer-events-none;
+		@apply absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-700 ease-in-out pointer-events-none;
 	}
 
 	.carousel-slide.is-active {
@@ -1771,11 +1800,6 @@
 
 	.map-section__map {
 		opacity: 0.85;
-	}
-
-	/* Yandex Maps dark/inverted tiles (Yii2 styles.css port) — map only, not contacts */
-	.map-section__map [class*='ymaps'][class*='-ground-pane'] {
-		filter: invert(1) hue-rotate(-180deg);
 	}
 
 	@media (min-width: 1024px) {

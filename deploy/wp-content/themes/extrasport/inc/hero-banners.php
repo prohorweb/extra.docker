@@ -59,11 +59,34 @@ function extrasport_hero_banner_asset_uri( $relative ) {
  * @return bool
  */
 function extrasport_should_enqueue_hero_banners() {
-	return is_front_page() && 'extrasport' === extrasport_get_current_club_slug();
+	return is_front_page() && in_array( extrasport_get_current_club_slug(), array( 'extrasport', 'devision' ), true );
 }
 
 /**
- * Enqueue animated banner styles and scripts on the ExtraSport homepage.
+ * Banner edge colors for the current club.
+ *
+ * @return array{from: string, mid: string, line: string}
+ */
+function extrasport_get_hero_banner_edge_colors() {
+	if ( extrasport_is_devision_site() ) {
+		$brand = extrasport_get_brand();
+
+		return array(
+			'from' => $brand['primary'],
+			'mid'  => '#8fce4a',
+			'line' => 'rgba(116,183,46,.22)',
+		);
+	}
+
+	return array(
+		'from' => '#ff5724',
+		'mid'  => '#ffb03a',
+		'line' => 'rgba(255,120,40,.22)',
+	);
+}
+
+/**
+ * Enqueue animated banner styles and scripts on club homepages.
  *
  * @return void
  */
@@ -72,8 +95,9 @@ function extrasport_enqueue_hero_banners() {
 		return;
 	}
 
-	$base = EXTRASPORT_DIR . '/assets/hero-banners';
-	$css  = $base . '/hero-banners.css';
+	$base        = EXTRASPORT_DIR . '/assets/hero-banners';
+	$css         = $base . '/hero-banners.css';
+	$is_devision = extrasport_is_devision_site();
 
 	if ( file_exists( $css ) ) {
 		wp_enqueue_style(
@@ -95,9 +119,28 @@ function extrasport_enqueue_hero_banners() {
 		);
 	}
 
+	$style_deps = array( 'extrasport-hero-banners' );
+
+	$used_templates = array();
+	if ( function_exists( 'extrasport_get_front_page_banners' ) ) {
+		foreach ( extrasport_get_front_page_banners() as $banner ) {
+			$used_key = (string) get_post_meta( $banner->ID, '_banner_template', true );
+			if ( '' !== $used_key ) {
+				$used_templates[ $used_key ] = true;
+			}
+		}
+	}
+
 	foreach ( extrasport_get_hero_banner_templates() as $key => $template ) {
+		if ( $used_templates && empty( $used_templates[ $key ] ) ) {
+			continue;
+		}
 		$css_path = $base . '/' . $template['css'];
-		$js_path  = $base . '/' . $template['js'];
+		$js_rel   = $template['js'];
+		if ( $is_devision && in_array( $key, array( 'sun', 'pool' ), true ) ) {
+			$js_rel = 'devision/' . basename( $template['js'] );
+		}
+		$js_path = $base . '/' . $js_rel;
 
 		if ( file_exists( $css_path ) ) {
 			wp_enqueue_style(
@@ -106,15 +149,28 @@ function extrasport_enqueue_hero_banners() {
 				array( 'extrasport-hero-banners' ),
 				(string) filemtime( $css_path )
 			);
+			$style_deps[] = 'extrasport-hero-banner-' . $key;
 		}
 
 		if ( file_exists( $js_path ) ) {
 			wp_enqueue_script(
 				'extrasport-hero-banner-' . $key,
-				extrasport_hero_banner_asset_uri( $template['js'] ),
+				extrasport_hero_banner_asset_uri( $js_rel ),
 				array( 'extrasport-hero-gsap' ),
 				(string) filemtime( $js_path ),
 				true
+			);
+		}
+	}
+
+	if ( $is_devision ) {
+		$devision_css = $base . '/devision/hero-banners-devision.css';
+		if ( file_exists( $devision_css ) ) {
+			wp_enqueue_style(
+				'extrasport-hero-banners-devision',
+				extrasport_hero_banner_asset_uri( 'devision/hero-banners-devision.css' ),
+				$style_deps,
+				(string) filemtime( $devision_css )
 			);
 		}
 	}
@@ -137,10 +193,11 @@ function extrasport_get_banner_field( $post_id, $key, $fallback = '' ) {
 /**
  * Render one animated banner slide.
  *
- * @param WP_Post $banner Banner post.
+ * @param WP_Post $banner    Banner post.
+ * @param bool    $is_active Whether this slide starts active.
  * @return bool True when an animated template was rendered.
  */
-function extrasport_render_animated_banner_slide( WP_Post $banner ) {
+function extrasport_render_animated_banner_slide( WP_Post $banner, $is_active = false ) {
 	$template_key = (string) get_post_meta( $banner->ID, '_banner_template', true );
 	$templates    = extrasport_get_hero_banner_templates();
 
@@ -158,8 +215,9 @@ function extrasport_render_animated_banner_slide( WP_Post $banner ) {
 	$link       = extrasport_get_banner_field( $banner->ID, '_banner_link', home_url( '/actions/' ) );
 	$aria       = trim( $title_1 . ' ' . $title_2 . ( $price ? ': ' . $price . ' ₽' : '' ) );
 	$img        = extrasport_hero_banner_asset_uri( '' );
+	$edge       = extrasport_get_hero_banner_edge_colors();
 	?>
-	<div data-carousel-slide class="carousel-slide carousel-slide--banner" aria-hidden="true">
+	<div data-carousel-slide class="carousel-slide carousel-slide--banner<?php echo $is_active ? ' is-active' : ''; ?>" aria-hidden="<?php echo $is_active ? 'false' : 'true'; ?>">
 		<?php if ( 'autumn' === $template_key ) : ?>
 			<div class="es-hero-box">
 				<section class="es-hero is-pre" aria-label="<?php echo esc_attr( $aria ); ?>">
@@ -204,12 +262,12 @@ function extrasport_render_animated_banner_slide( WP_Post $banner ) {
 					<svg class="sb-edge" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
 						<defs>
 							<linearGradient id="<?php echo esc_attr( $uid ); ?>-sb" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" stop-color="#ff5724" stop-opacity="0"/>
-								<stop offset=".5" stop-color="#ffb03a" stop-opacity=".9"/>
-								<stop offset="1" stop-color="#ff5724" stop-opacity="0"/>
+								<stop offset="0" stop-color="<?php echo esc_attr( $edge['from'] ); ?>" stop-opacity="0"/>
+								<stop offset=".5" stop-color="<?php echo esc_attr( $edge['mid'] ); ?>" stop-opacity=".9"/>
+								<stop offset="1" stop-color="<?php echo esc_attr( $edge['from'] ); ?>" stop-opacity="0"/>
 							</linearGradient>
 						</defs>
-						<line x1="64" y1="0" x2="44" y2="56.25" stroke="rgba(255,120,40,.22)" stroke-width=".12" vector-effect="non-scaling-stroke"/>
+						<line x1="64" y1="0" x2="44" y2="56.25" stroke="<?php echo esc_attr( $edge['line'] ); ?>" stroke-width=".12" vector-effect="non-scaling-stroke"/>
 						<line class="sb-pulse" x1="64" y1="0" x2="44" y2="56.25" stroke="url(#<?php echo esc_attr( $uid ); ?>-sb)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="14 186" stroke-dashoffset="14" stroke-linecap="round"/>
 					</svg>
 					<div class="sb-chev" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -243,12 +301,12 @@ function extrasport_render_animated_banner_slide( WP_Post $banner ) {
 					<svg class="sw-edge" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
 						<defs>
 							<linearGradient id="<?php echo esc_attr( $uid ); ?>-sw" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" stop-color="#ff5724" stop-opacity="0"/>
-								<stop offset=".5" stop-color="#ffb03a" stop-opacity=".9"/>
-								<stop offset="1" stop-color="#ff5724" stop-opacity="0"/>
+								<stop offset="0" stop-color="<?php echo esc_attr( $edge['from'] ); ?>" stop-opacity="0"/>
+								<stop offset=".5" stop-color="<?php echo esc_attr( $edge['mid'] ); ?>" stop-opacity=".9"/>
+								<stop offset="1" stop-color="<?php echo esc_attr( $edge['from'] ); ?>" stop-opacity="0"/>
 							</linearGradient>
 						</defs>
-						<line x1="64" y1="0" x2="44" y2="56.25" stroke="rgba(255,120,40,.22)" stroke-width=".12" vector-effect="non-scaling-stroke"/>
+						<line x1="64" y1="0" x2="44" y2="56.25" stroke="<?php echo esc_attr( $edge['line'] ); ?>" stroke-width=".12" vector-effect="non-scaling-stroke"/>
 						<line class="sw-pulse" x1="64" y1="0" x2="44" y2="56.25" stroke="url(#<?php echo esc_attr( $uid ); ?>-sw)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="14 186" stroke-dashoffset="14" stroke-linecap="round"/>
 					</svg>
 					<svg class="sw-rings" viewBox="0 0 100 56.25" aria-hidden="true">

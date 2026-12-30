@@ -38,10 +38,11 @@ function extrasport_get_hero_placeholder_videos( $uri ) {
  * @param array<string, string>|null $slide     Slide media config.
  * @return void
  */
-function extrasport_render_hero_carousel_slide( $club, $uri, $is_active = false, $slide = null ) {
+function extrasport_render_hero_carousel_slide( $club, $uri, $is_active = false, $slide = null, $media = '' ) {
 	$slide        = $slide ?? extrasport_get_hero_placeholder_videos( $uri )[0];
 	$active_class = $is_active ? ' is-active' : '';
 	$aria_hidden  = $is_active ? 'false' : 'true';
+	$args_media   = $media;
 	?>
 	<div data-carousel-slide class="carousel-slide<?php echo esc_attr( $active_class ); ?>" aria-hidden="<?php echo esc_attr( $aria_hidden ); ?>">
 		<div class="masthead__content">
@@ -57,11 +58,11 @@ function extrasport_render_hero_carousel_slide( $club, $uri, $is_active = false,
 				alt=""
 			>
 		<?php else : ?>
-			<video class="carousel-slide__media" muted autoplay loop playsinline>
-				<source src="<?php echo esc_url( $slide['mp4'] ); ?>" type="video/mp4">
+			<video class="carousel-slide__media" muted autoplay loop playsinline preload="metadata" data-hero-video<?php echo ! empty( $args_media ) ? ' data-video-media="' . esc_attr( $args_media ) . '"' : ''; ?>>
 				<?php if ( ! empty( $slide['webm'] ) ) : ?>
-					<source src="<?php echo esc_url( $slide['webm'] ); ?>" type="video/webm">
+					<source src="<?php echo esc_url( $slide['webm'] ); ?>" type="video/webm"<?php echo ! empty( $args_media ) ? ' media="' . esc_attr( $args_media ) . '"' : ''; ?>>
 				<?php endif; ?>
+				<source src="<?php echo esc_url( $slide['mp4'] ); ?>" type="video/mp4"<?php echo ! empty( $args_media ) ? ' media="' . esc_attr( $args_media ) . '"' : ''; ?>>
 			</video>
 		<?php endif; ?>
 	</div>
@@ -93,13 +94,46 @@ function extrasport_render_hero_carousel_dots( $slide_count ) {
 }
 
 /**
+ * Homepage banner posts. Devision hides the autumn banner.
+ *
+ * @return array<int, WP_Post>
+ */
+function extrasport_get_front_page_banners() {
+	$banners = get_posts(
+		array(
+			'post_type'      => 'banner',
+			'posts_per_page' => 10,
+			'orderby'        => 'menu_order',
+			'order'          => 'ASC',
+		)
+	);
+
+	if ( ! extrasport_is_devision_site() ) {
+		return $banners;
+	}
+
+	return array_values(
+		array_filter(
+			$banners,
+			static function ( $banner ) {
+				return 'autumn' !== (string) get_post_meta( $banner->ID, '_banner_template', true );
+			}
+		)
+	);
+}
+
+/**
  * Total hero carousel slides (placeholder duplicates when no banners).
  *
  * @param array<int, WP_Post> $banner_posts Banner posts.
  * @return int
  */
 function extrasport_get_hero_slide_count( $banner_posts ) {
-	return empty( $banner_posts ) ? 2 : 1 + count( $banner_posts );
+	if ( empty( $banner_posts ) ) {
+		return 2;
+	}
+
+	return 1 + count( $banner_posts );
 }
 
 /**
@@ -110,18 +144,18 @@ function extrasport_get_hero_slide_count( $banner_posts ) {
  * @param string               $uri          Theme URI.
  * @return void
  */
-function extrasport_render_carousel_slides( $banner_posts, $club, $uri ) {
+function extrasport_render_carousel_slides( $banner_posts, $club, $uri, $media = '' ) {
 	if ( empty( $banner_posts ) ) {
 		foreach ( extrasport_get_hero_placeholder_videos( $uri ) as $index => $slide ) {
-			extrasport_render_hero_carousel_slide( $club, $uri, 0 === $index, $slide );
+			extrasport_render_hero_carousel_slide( $club, $uri, 0 === $index, $slide, $media );
 		}
 		return;
 	}
 
-	extrasport_render_hero_carousel_slide( $club, $uri, true );
+	extrasport_render_hero_carousel_slide( $club, $uri, true, null, $media );
 
 	foreach ( $banner_posts as $banner ) {
-		if ( extrasport_render_animated_banner_slide( $banner ) ) {
+		if ( extrasport_render_animated_banner_slide( $banner, false ) ) {
 			continue;
 		}
 

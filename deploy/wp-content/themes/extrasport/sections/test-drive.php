@@ -20,11 +20,11 @@ $accept_id = 'soglas-' . $form_id;
 ?>
 
 <section id="contact" class="page-section page-section--centered page-section--test-drive page-section--h-75 test-drive relative">
-	<video class="absolute inset-0 hidden h-full w-full object-cover md:block" muted autoplay loop playsinline aria-hidden="true">
-		<source src="<?php echo esc_url( $uri . '/assets/video/test-drive.mp4' ); ?>" type="video/mp4">
+	<video class="absolute inset-0 hidden h-full w-full object-cover md:block" muted loop playsinline preload="none" data-defer-video aria-hidden="true">
+		<source src="<?php echo esc_url( $uri . '/assets/video/test-drive.mp4' ); ?>" type="video/mp4" media="(min-width: 768px)">
 	</video>
-	<video class="absolute inset-0 block h-full w-full object-cover md:hidden" muted autoplay loop playsinline aria-hidden="true">
-		<source src="<?php echo esc_url( $uri . '/assets/video/test-drive_mobile.mp4' ); ?>" type="video/mp4">
+	<video class="absolute inset-0 block h-full w-full object-cover md:hidden" muted loop playsinline preload="none" data-defer-video aria-hidden="true">
+		<source src="<?php echo esc_url( $uri . '/assets/video/test-drive_mobile.mp4' ); ?>" type="video/mp4" media="(max-width: 767px)">
 	</video>
 	<div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
 

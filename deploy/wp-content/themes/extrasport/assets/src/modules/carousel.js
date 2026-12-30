@@ -13,6 +13,43 @@ function createScrollLock() {
 	let locked = false;
 	let scrollY = 0;
 
+	const releaseIfPageMoved = () => {
+		if (locked && Math.abs(window.scrollY - scrollY) > 1) {
+			unlock();
+		}
+	};
+
+	const blockScrollKeys = (event) => {
+		if (!locked) {
+			return;
+		}
+
+		// Page keys and the scrollbar must move the page even while the slider is on screen.
+		if (['ArrowUp', 'ArrowDown', 'Home', 'End', ' '].includes(event.key)) {
+			event.preventDefault();
+		}
+	};
+
+	const blockTouchMove = (event) => {
+		if (locked) {
+			event.preventDefault();
+		}
+	};
+
+	function unlock() {
+		if (!locked) {
+			return;
+		}
+
+		locked = false;
+		delete document.body.dataset.carouselScrollLock;
+		delete document.body.dataset.carouselScrollY;
+		window.removeEventListener('scroll', releaseIfPageMoved);
+		window.removeEventListener('keydown', blockScrollKeys);
+		window.removeEventListener('touchmove', blockTouchMove);
+		updateSiteHeaderState();
+	}
+
 	return {
 		lock() {
 			if (locked) {
@@ -23,25 +60,11 @@ function createScrollLock() {
 			locked = true;
 			document.body.dataset.carouselScrollLock = 'true';
 			document.body.dataset.carouselScrollY = String(scrollY);
-			document.body.style.overflow = 'hidden';
-			document.body.style.position = 'fixed';
-			document.body.style.width = '100%';
+			window.addEventListener('scroll', releaseIfPageMoved, { passive: true });
+			window.addEventListener('keydown', blockScrollKeys);
+			window.addEventListener('touchmove', blockTouchMove, { passive: false });
 		},
-		unlock() {
-			if (!locked) {
-				return;
-			}
-
-			const restoreY = scrollY;
-			locked = false;
-			delete document.body.dataset.carouselScrollLock;
-			delete document.body.dataset.carouselScrollY;
-			document.body.style.overflow = '';
-			document.body.style.position = '';
-			document.body.style.width = '';
-			window.scrollTo({ top: restoreY, behavior: 'auto' });
-			updateSiteHeaderState();
-		},
+		unlock,
 		isLocked() {
 			return locked;
 		},

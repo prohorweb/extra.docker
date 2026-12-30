@@ -1,0 +1,109 @@
+/* Devision homepage banners: keep ExtraSport photos and orange photo highlights.
+   Recolor only effects to the Devision brand green from extrasport_get_brand_registry():
+   primary #74b72e, accent #5a9424.
+   Effects: titles, prices, buttons, left/bottom-left arrows, orange animation colors. */
+
+body.club-devision .es-hero {
+	--accent: #74b72e;
+	--grid: 116, 183, 46;
+}
+
+body.club-devision .es-glow.g1 {
+	--c: #74b72e;
+}
+
+body.club-devision .es-glow.g2 {
+	--c: #8fce4a;
+}
+
+body.club-devision .sb {
+	--accent: #74b72e;
+	--amber: #8fce4a;
+}
+
+body.club-devision .sb-ambient {
+	background:
+		radial-gradient(60cqw 40cqw at 41cqw 26cqw, rgba(116, 183, 46, .28), transparent 70%),
+		radial-gradient(70cqw 26cqw at 30cqw 60cqw, rgba(90, 148, 36, .22), transparent 70%);
+}
+
+body.club-devision .sb-halo {
+	background: radial-gradient(closest-side, rgba(143, 206, 74, .45), rgba(90, 148, 36, .2) 42%, transparent 72%);
+}
+
+body.club-devision .sb-floor {
+	background:
+		radial-gradient(46cqw 13cqw at 37cqw 100%, rgba(143, 206, 74, .75), rgba(90, 148, 36, .38) 45%, transparent 78%),
+		radial-gradient(90cqw 20cqw at 45cqw 100%, rgba(116, 183, 46, .45), rgba(90, 148, 36, .12) 55%, transparent 85%),
+		linear-gradient(0deg, rgba(116, 183, 46, .32) 0%, rgba(90, 148, 36, .1) 22%, transparent 45%);
+}
+
+body.club-devision .sb-chev i {
+	background: linear-gradient(90deg, rgba(116, 183, 46, 0), rgba(116, 183, 46, .75));
+}
+
+body.club-devision .sb-mini i,
+body.club-devision .sw-mini i,
+body.club-devision .fl-mini i {
+	filter: drop-shadow(0 0 .5cqw rgba(116, 183, 46, .8));
+}
+
+body.club-devision .sb-price,
+body.club-devision .sw-price,
+body.club-devision .fl-price {
+	filter: drop-shadow(0 0 1.2cqw rgba(116, 183, 46, .4));
+}
+
+body.club-devision .sb-price .pv,
+body.club-devision .sw-price .pv,
+body.club-devision .fl-price .pv {
+	background: linear-gradient(180deg, #d4f0a8 0%, #8fce4a 45%, #5a9424 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+body.club-devision .sb-cta::before,
+body.club-devision .sw-cta::before,
+body.club-devision .fl-cta::before {
+	background: linear-gradient(90deg, #8fce4a, #74b72e);
+}
+
+body.club-devision .sb-cta:hover,
+body.club-devision .sb-cta:focus-visible,
+body.club-devision .sw-cta:hover,
+body.club-devision .sw-cta:focus-visible,
+body.club-devision .fl-cta:hover,
+body.club-devision .fl-cta:focus-visible {
+	box-shadow: 0 0 2.4cqw rgba(116, 183, 46, .55);
+}
+
+@container (max-width: 640px) {
+	body.club-devision .sb-floor {
+		background:
+			radial-gradient(90cqw 30cqw at 50cqw 100%, rgba(143, 206, 74, .7), rgba(90, 148, 36, .35) 45%, transparent 78%),
+			linear-gradient(0deg, rgba(116, 183, 46, .3) 0%, transparent 40%);
+	}
+}
+
+body.club-devision .sw {
+	--accent: #74b72e;
+}
+
+body.club-devision .sw-chev i {
+	background: linear-gradient(90deg, rgba(90, 148, 36, .62) 0%, rgba(116, 183, 46, .72) 55%, rgba(143, 206, 74, .85) 100%);
+}
+
+body.club-devision .fl {
+	--accent: #74b72e;
+}
+
+body.club-devision .fl-dots {
+	background-image: radial-gradient(circle, rgba(116, 183, 46, .75) 0 .14cqw, transparent .2cqw);
+}
+
+@container (max-width: 640px) {
+	body.club-devision .fl-dots {
+		background-image: radial-gradient(circle, rgba(116, 183, 46, .85) 0 .4cqw, transparent .55cqw);
+	}
+}

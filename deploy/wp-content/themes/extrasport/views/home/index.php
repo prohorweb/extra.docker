@@ -9,14 +9,7 @@ $club             = extrasport_get_club();
 $brand            = extrasport_get_brand();
 $uri              = EXTRASPORT_URI;
 $tel_clean        = preg_replace( '/\s+/', '', $club['tel'] );
-$banners          = get_posts(
-	array(
-		'post_type'      => 'banner',
-		'posts_per_page' => 10,
-		'orderby'        => 'menu_order',
-		'order'          => 'ASC',
-	)
-);
+$banners          = extrasport_get_front_page_banners();
 $shares           = extrasport_get_front_page_shares( $uri );
 $hero_slide_count = extrasport_get_hero_slide_count( $banners );
 

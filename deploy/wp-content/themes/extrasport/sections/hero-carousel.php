@@ -20,7 +20,7 @@ $hero_slide_count = $args['hero_slide_count'] ?? extrasport_get_hero_slide_count
 		id="carouselDesktop"
 	>
 		<div class="carousel-track">
-			<?php extrasport_render_carousel_slides( $banners, $club, $uri ); ?>
+			<?php extrasport_render_carousel_slides( $banners, $club, $uri, '(min-width: 768px)' ); ?>
 		</div>
 		<?php extrasport_render_hero_carousel_dots( $hero_slide_count ); ?>
 	</div>
@@ -32,7 +32,7 @@ $hero_slide_count = $args['hero_slide_count'] ?? extrasport_get_hero_slide_count
 		id="carouselMobile"
 	>
 		<div class="carousel-track">
-			<?php extrasport_render_carousel_slides( $banners, $club, $uri ); ?>
+			<?php extrasport_render_carousel_slides( $banners, $club, $uri, '(max-width: 767px)' ); ?>
 		</div>
 		<?php extrasport_render_hero_carousel_dots( $hero_slide_count ); ?>
 	</div>

@@ -1,0 +1,242 @@
+/* Leaflet contacts map: schematic dark canvas, club accent from --color-brand-* */
+#map.leaflet-container,
+.map-section__map.leaflet-container {
+	z-index: 1;
+	min-height: 75vh;
+	background: #212224;
+	color: #f2f2f2;
+	font: inherit;
+}
+
+#map .leaflet-gl-layer,
+.map-section__map .leaflet-gl-layer,
+#map .maplibregl-canvas,
+.map-section__map .maplibregl-canvas {
+	outline: none;
+}
+
+#map .map-tiles-base img.leaflet-tile,
+.map-section__map .map-tiles-base img.leaflet-tile {
+	filter: brightness(0.82) contrast(1.48) saturate(0.62);
+}
+
+#map .map-tiles-labels img.leaflet-tile,
+.map-section__map .map-tiles-labels img.leaflet-tile {
+	filter: brightness(1.78) contrast(1.36);
+}
+
+/* Street names are painted into the Esri base tiles and appear from zoom 15. */
+#map.is-map-close .map-tiles-base img.leaflet-tile,
+.map-section__map.is-map-close .map-tiles-base img.leaflet-tile {
+	filter: url(#map-close-street-labels);
+}
+
+#map.is-map-close .map-tiles-labels img.leaflet-tile,
+.map-section__map.is-map-close .map-tiles-labels img.leaflet-tile {
+	filter: brightness(2.15) contrast(1.18) saturate(0.2);
+}
+
+#map .leaflet-control-zoom.leaflet-bar,
+.map-section__map .leaflet-control-zoom.leaflet-bar {
+	border: 1px solid color-mix(in srgb, var(--color-brand-primary, #ff6600) 70%, #080809);
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+	overflow: hidden;
+}
+
+#map .leaflet-bar a,
+.map-section__map .leaflet-bar a {
+	background-color: #121214;
+	color: var(--color-brand-primary, #ff6600);
+	border-bottom-color: color-mix(in srgb, var(--color-brand-primary, #ff6600) 35%, #121214);
+	width: 32px;
+	height: 32px;
+	line-height: 32px;
+	font-size: 20px;
+}
+
+#map .leaflet-bar a:hover,
+#map .leaflet-bar a:focus,
+.map-section__map .leaflet-bar a:hover,
+.map-section__map .leaflet-bar a:focus {
+	background-color: var(--color-brand-primary, #ff6600);
+	color: #080809;
+}
+
+#map .leaflet-bar a.leaflet-disabled,
+.map-section__map .leaflet-bar a.leaflet-disabled {
+	background-color: #1a1a1c;
+	color: #6b6b70;
+}
+
+#map .leaflet-control-attribution,
+.map-section__map .leaflet-control-attribution {
+	font-size: 11px;
+	line-height: 1.3;
+	background: rgba(8, 8, 9, 0.88);
+	color: #f2f2f2;
+	padding: 2px 6px;
+}
+
+#map .leaflet-control-attribution a,
+.map-section__map .leaflet-control-attribution a {
+	color: var(--color-brand-primary, #ff6600);
+}
+
+#map .leaflet-control-attribution a:hover,
+#map .leaflet-control-attribution a:focus,
+.map-section__map .leaflet-control-attribution a:hover,
+.map-section__map .leaflet-control-attribution a:focus {
+	color: #ffffff;
+	text-decoration: underline;
+}
+
+#map .leaflet-popup-content-wrapper,
+#map .leaflet-popup-tip,
+.map-section__map .leaflet-popup-content-wrapper,
+.map-section__map .leaflet-popup-tip {
+	background: #121214;
+	color: #f2f2f2;
+	box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+#map .leaflet-popup-content-wrapper,
+.map-section__map .leaflet-popup-content-wrapper {
+	border: 1px solid color-mix(in srgb, var(--color-brand-primary, #ff6600) 55%, #121214);
+}
+
+#map .leaflet-popup-content,
+.map-section__map .leaflet-popup-content {
+	margin: 12px 16px;
+	color: #f2f2f2;
+}
+
+#map .leaflet-popup-content strong,
+.map-section__map .leaflet-popup-content strong {
+	color: var(--color-brand-primary, #ff6600);
+}
+
+#map a.leaflet-popup-close-button,
+.map-section__map a.leaflet-popup-close-button {
+	color: var(--color-brand-primary, #ff6600);
+}
+
+#map a.leaflet-popup-close-button:hover,
+#map a.leaflet-popup-close-button:focus,
+.map-section__map a.leaflet-popup-close-button:hover,
+.map-section__map a.leaflet-popup-close-button:focus {
+	color: #ffffff;
+}
+
+#map .leaflet-tooltip,
+.map-section__map .leaflet-tooltip {
+	background: #121214;
+	color: #f2f2f2;
+	border: 1px solid var(--color-brand-primary, #ff6600);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+#map .leaflet-tooltip-top:before,
+.map-section__map .leaflet-tooltip-top:before {
+	border-top-color: var(--color-brand-primary, #ff6600);
+}
+
+#map .leaflet-tooltip-bottom:before,
+.map-section__map .leaflet-tooltip-bottom:before {
+	border-bottom-color: var(--color-brand-primary, #ff6600);
+}
+
+#map .leaflet-tooltip-left:before,
+.map-section__map .leaflet-tooltip-left:before {
+	border-left-color: var(--color-brand-primary, #ff6600);
+}
+
+#map .leaflet-tooltip-right:before,
+.map-section__map .leaflet-tooltip-right:before {
+	border-right-color: var(--color-brand-primary, #ff6600);
+}
+
+#map .leaflet-container a.leaflet-active,
+.map-section__map a.leaflet-active {
+	outline-color: var(--color-brand-primary, #ff6600);
+}
+
+.map-metro-icon {
+	background: transparent;
+	border: 0;
+}
+
+.map-metro-icon__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--color-brand-primary, #ff6600);
+	color: #080809;
+	font: 700 13px/1 Oswald, sans-serif;
+	box-shadow: 0 0 0 2px #080809, 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.map-metro-icon__label {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 3px 7px;
+	border-radius: 3px;
+	background: rgba(8, 8, 9, 0.94);
+	border: 1px solid var(--color-brand-primary, #ff6600);
+	color: #ffffff;
+	font: 600 12px/1.2 Roboto, sans-serif;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+#map.is-map-scroll.leaflet-container {
+	touch-action: pan-y;
+}
+
+#map.is-map-active.leaflet-container {
+	touch-action: none;
+}
+
+/* Compiled CSS has pointer-events-none, but not pointer-events-auto. */
+.map-section__content.pointer-events-none a,
+.map-section__content .pointer-events-auto {
+	pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+	#map.leaflet-container,
+	.map-section__map.leaflet-container {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 55%;
+		height: 100%;
+		min-height: 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.map-metro-icon {
+		display: block;
+		width: 26px;
+		height: 26px;
+	}
+
+	.map-metro-icon__label {
+		position: absolute;
+		left: 0;
+		top: 30px;
+		margin-left: 0;
+		margin-top: 0;
+		font-size: 11px;
+		padding: 2px 6px;
+	}
+
+	.map-metro-icon--above .map-metro-icon__label {
+		top: auto;
+		bottom: 30px;
+	}
+}
